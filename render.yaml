@@ -15,9 +15,11 @@ services:
       - key: AUTH_SECRET
         generateValue: true
       - key: DATABASE_URL
-        value: file:/tmp/devsphere.db
+        value: libsql://devsphere-thebabusaheb1.aws-ap-northeast-1.turso.io
+      - key: TURSO_AUTH_TOKEN
+        sync: false
       - key: NEXT_PUBLIC_APP_URL
-        value: https://devsphere-web.onrender.com
+        value: https://sexy-ruddy.vercel.app
 
   - type: web
     name: devsphere-web
@@ -28,9 +30,9 @@ services:
     dockerContext: .
     envVars:
       - key: PYTHON_API_URL
-        value: https://devsphere-api.onrender.com
+        value: https://devsphere-api-ysiz.onrender.com
       - key: NEXT_PUBLIC_APP_URL
-        value: https://devsphere-web.onrender.com
+        value: https://sexy-ruddy.vercel.app
       - key: AUTH_SECRET
         fromService:
           type: web
