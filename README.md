@@ -48,7 +48,7 @@ npm run api
 npm run dev
 ```
 
-Open `http://localhost:3000`. All `/api/*` requests are proxied by Next.js to `http://127.0.0.1:8000`. Set `PYTHON_API_URL` before starting Next.js (and before `npm run build` for production) to change that target.
+Open `http://localhost:3000`. All `/api/*` requests are proxied by Next.js middleware to `http://127.0.0.1:8001`. Set `PYTHON_API_URL` in the running environment to change that target at runtime (no rebuild needed).
 
 The seed script creates 12 original practice problems and 9 learning roadmaps. To also create a demo account, set `SEED_DEMO_DATA=true` in `.env` before seeding. Demo content is explicitly labelled as sample data and is never used to fabricate dashboard metrics.
 
@@ -65,7 +65,7 @@ The seed script creates 12 original practice problems and 9 learning roadmaps. T
 | `PISTON_URL` | Alternative remote executor. Judge0 takes precedence. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Password reset and verification emails. In development a reset token is returned in the API response instead. |
 | `NEXT_PUBLIC_APP_URL` | Public base URL used in OAuth callbacks and emails. |
-| `PYTHON_API_URL` | FastAPI target for Next.js `/api/*` rewrites. Defaults to `http://127.0.0.1:8000`. |
+| `PYTHON_API_URL` | FastAPI target for the Next.js `/api/*` middleware proxy. Defaults to `http://127.0.0.1:8001`. |
 | `SEED_DEMO_DATA` | Set to `true` to create sample profiles, posts and projects while seeding. |
 
 OAuth buttons are hidden until their provider credentials are configured.
